@@ -1,0 +1,58 @@
+; Copie para uma pasta FORA do repositório (ex.: C:\Velaris176\publicar\publicar.ini).
+; Essa pasta guarda o estado da publicação: chave_privada.pem (nunca publicar), cache_hashes.json,
+; ultimo_manifest.txt, historico\, saida\ e noticias.txt.
+
+; [estado]                ; opcional (ini de teste): reaproveita cache e chave de outro ini
+; cache = C:\Velaris176\publicar\cache_hashes.json
+; chave_privada = C:\Velaris176\publicar\chave_privada.pem
+
+[cliente]
+raiz = C:\Velaris176\cliente
+
+[servidor]
+url = https://velarisonline.com/jogo/
+host = 0.0.0.0
+porta = 22
+usuario = velaris
+chave = C:\caminho\da\chave_ssh
+pasta_remota = /var/www/velaris176
+
+[excluir]
+padroes =
+  config/**
+  patcher/**
+  *.bat
+  *.orig
+  *.bak
+  *.novo
+  *.velaris_baixando
+  *.dmp
+  velaris_*
+  Velaris.exe
+  element/logs/**
+  element/screenshots/**
+  element/userdata/**
+  element/BBSPages/**
+  element/cache/**
+  element/temp/**
+  element/*_time.txt
+  element/pp_udata.dat
+  element/patcher.ini
+
+[inicial]
+; arquivos-base que o jogo pode regravar (userdata): entram mesmo se [excluir] os pegar, e o launcher
+; só os cria se faltarem, nunca os sobrescreve
+padroes =
+  element/userdata/character/**
+  element/userdata/appreciateinfo/*modelinfo
+  element/userdata/userpic/**
+  element/userdata/remoteid_to_srcid
+
+[substituir]
+; caminho publicado = arquivo local
+Velaris.exe = C:\caminho\Velaris-pw\launcher\bin\Release\net48\Velaris.exe
+element/userdata/server/serverlist.txt = C:\caminho\producao\element\userdata\server\serverlist.txt
+
+[conferir]
+; caminho = sha256 esperado (o publicador recusa se não bater)
+; element/ELEMENTCLIENT.EXE = ...

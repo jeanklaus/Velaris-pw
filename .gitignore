@@ -1,0 +1,28 @@
+# compilação
+launcher/bin/
+launcher/obj/
+*.user
+.vs/
+
+# NUNCA versionar: chave de assinatura, estado da publicação, configuração real
+*.pem
+publicar.ini
+cache_hashes.json
+ultimo_manifest.txt
+historico/
+saida/
+enviados_*.json
+known_hosts
+chave_ssh*
+venv/
+__pycache__/
+
+# gerados pelo launcher quando roda dentro da pasta
+velaris_cache.txt
+velaris_launcher.log
+velaris_servidor.txt
+*.velaris_baixando
+
+# prévias geradas pelo gerar_arte.py
+launcher/sigilo_512.png
+launcher/icone_256.png

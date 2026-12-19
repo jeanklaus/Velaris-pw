@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Launcher do Velaris 1.7.6: WinForms sobre .NET Framework 4.8 (já vem no Windows 10/11, nada a instalar). -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Velaris</AssemblyName>
+    <RootNamespace>Velaris</RootNamespace>
+    <ApplicationIcon>Recursos\velaris.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Company>Velaris</Company>
+    <Product>Velaris</Product>
+    <AssemblyTitle>Velaris</AssemblyTitle>
+    <Description>Launcher e atualizador do Velaris (Perfect World 1.7.6)</Description>
+    <Copyright>Velaris</Copyright>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <EmbeddedResource Include="Recursos\fundo.jpg" />
+    <EmbeddedResource Include="Recursos\velaris-cinzel.ttf" />
+    <EmbeddedResource Include="Recursos\velaris-inter.ttf" />
+    <EmbeddedResource Include="Recursos\velaris-inter-semi.ttf" />
+    <Compile Remove="bin\**;obj\**" />
+  </ItemGroup>
+
+</Project>
